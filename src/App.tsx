@@ -585,7 +585,7 @@ function Journey() {
       <svg className="absolute -left-24 bottom-0 opacity-40" width="320" height="320"><circle cx="160" cy="160" r="150" stroke="#1a4137" strokeOpacity=".15" fill="none" /><circle cx="160" cy="160" r="110" stroke="#1a4137" strokeOpacity=".15" fill="none" /></svg>
       <div className="relative max-w-[1344px] mx-auto text-center">
         <Eyebrow>How I Got Here</Eyebrow>
-        <RevealHeading text="From A Steel Plant In India To Lyon." className="mt-5 max-w-3xl mx-auto" />
+        <RevealHeading text="From India's Largest Stainless Steel Company To Lyon." className="mt-5 max-w-3xl mx-auto" />
         <div className="mt-16 bg-white border border-black/5 grid md:grid-cols-2 lg:grid-cols-4 text-left">
           {JOURNEY.map((j, k) => (
             <button key={j.n} onClick={() => setA(k)} onMouseEnter={() => setA(k)} className={`group p-9 text-left border-black/5 ${k ? 'lg:border-l' : ''} ${k % 2 ? 'md:border-l' : ''} border-t md:border-t-0 transition-colors ${a === k ? 'bg-mint' : 'hover:bg-mint/60'}`}>
