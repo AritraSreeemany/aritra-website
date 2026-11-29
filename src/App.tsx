@@ -265,9 +265,10 @@ function Hero() {
   return (
     <section id="home" onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setM({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }); }}
       className="relative bg-ink overflow-hidden min-h-[640px] lg:min-h-[760px] flex items-center">
-      <div className="absolute inset-0 grid-pattern opacity-70"></div>
+      <img src="/photos/site-bof-glow.jpg" alt="" className="absolute inset-0 w-full h-full object-cover opacity-35" />
+      <div className="absolute inset-0 grid-pattern opacity-50"></div>
       <div className="absolute inset-0 z-[1] pointer-events-none transition-[background] duration-300" style={{ background: `radial-gradient(420px circle at ${m.x}% ${m.y}%, rgba(198,217,54,0.14), transparent 70%)` }}></div>
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/95 to-forest/70"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40"></div>
       {/* orbit visual, right side (replaces the template's photo backdrop) */}
       <div className="absolute right-[-6%] top-1/2 -translate-y-1/2 w-[620px] h-[620px] hidden md:block pointer-events-none">
         {[1, 0.74, 0.48].map((sc, k) => (
@@ -373,12 +374,15 @@ function About() {
           <Eyebrow>About Me</Eyebrow>
           <RevealHeading text="The Journey From Engineering To Business" className="mt-5" />
           <p className="mt-6 leading-8">
-            I'm a mechanical engineer from IIEST Shibpur (CGPA 8.93). After graduating I spent 35 months at Jindal Stainless, India's largest stainless steel maker, as Associate Manager, Operations. Now I'm at emlyon business school for a MiM, through a dual degree with MDI Gurgaon, focusing on Business Analytics &amp; Consulting.
+            I studied Mechanical Engineering at IIEST Shibpur, then spent three years as an Associate Manager at Jindal Stainless. I started in raw material planning and later moved to the project division of the plant expansion, where my job was mostly untangling bottlenecks and pushing things from paper to ground reality.
+          </p>
+          <p className="mt-4 leading-8">
+            After a while the engineering felt familiar. What kept pulling me in was the business question behind it: how much raw material to buy against what sales needed, which vendor to go with and at what price, what a slipped schedule would really cost. I was handling a major section of a €125M expansion and wanted proper tools for those calls instead of just my instincts. So now I'm at emlyon for a MiM, through my dual degree with MDI Gurgaon.
           </p>
           <div className="mt-8 space-y-6">
             {[
-              { ic: 'fa-diagram-project', t: 'Project Execution', d: 'I ran the full RMHS package of a €125M BOF expansion: planning, vendor negotiation, all the way to commissioning.' },
-              { ic: 'fa-chart-pie', t: 'Planning & Analytics', d: 'I built rolling 3-month raw-material plans, plus the Excel and Power BI trackers our leadership used to make decisions.' },
+              { ic: 'fa-diagram-project', t: 'Project Execution', d: 'Planning and site execution across teams on the RMHS package of a €125M BOF expansion, right up to commissioning.' },
+              { ic: 'fa-chart-pie', t: 'Planning & Analytics', d: 'Where I started: rolling 3-month raw-material plans, balancing what to buy against what sales needed.' },
             ].map((f) => (
               <div key={f.t} className="flex gap-5 group">
                 <span className="w-14 h-14 shrink-0 rounded-full border border-forest/20 flex items-center justify-center text-forest text-xl group-hover:bg-lime group-hover:border-lime transition-colors"><i className={`fas ${f.ic}`}></i></span>
@@ -567,8 +571,8 @@ function Growth() {
 
 // ============ HOW IT WORKS → JOURNEY ============
 const JOURNEY = [
-  { n: '01', t: 'Engineering', s: 'IIEST Shibpur · 2019–23', d: 'B.Tech in Mechanical Engineering, CGPA 8.93. I took project and operations management, data science and industrial engineering courses, and did a design internship at Primetals Technologies.' },
-  { n: '02', t: 'Industry', s: 'Jindal Stainless · 2023–26', d: 'Associate Manager, Operations. First I ran the RMHS package on a €125M BOF expansion, then moved to raw-material planning for stainless steel production.' },
+  { n: '01', img: '/photos/convocation.jpg', t: 'Engineering', s: 'IIEST Shibpur · 2019–23', d: 'B.Tech in Mechanical Engineering, CGPA 8.93. I took project and operations management, data science and industrial engineering courses, and did a design internship at Primetals Technologies.' },
+  { n: '02', img: '/photos/team-site-2.jpg', t: 'Industry', s: 'Jindal Stainless · 2023–26', d: 'Associate Manager, Operations. First I ran the RMHS package on a €125M BOF expansion, then moved to raw-material planning for stainless steel production.' },
   { n: '03', t: 'Management', s: 'MDI Gurgaon · 2026–28', d: 'PGDM in International Business. It is the dual-degree programme that sends me to emlyon for 2027.' },
   { n: '04', t: 'Europe', s: 'emlyon business school · 2027', d: 'Master in Management, specialising in Business Analytics & Consulting, and looking for an internship in France or Europe.' },
 ];
@@ -584,6 +588,7 @@ function Journey() {
         <div className="mt-16 bg-white border border-black/5 grid md:grid-cols-2 lg:grid-cols-4 text-left">
           {JOURNEY.map((j, k) => (
             <button key={j.n} onClick={() => setA(k)} onMouseEnter={() => setA(k)} className={`group p-9 text-left border-black/5 ${k ? 'lg:border-l' : ''} ${k % 2 ? 'md:border-l' : ''} border-t md:border-t-0 transition-colors ${a === k ? 'bg-mint' : 'hover:bg-mint/60'}`}>
+              {'img' in j && j.img && <img src={j.img as string} alt={j.t} loading="lazy" className={`w-full h-32 object-cover rounded-lg mb-5 transition-all duration-500 ${a === k ? 'grayscale-0' : 'grayscale'}`} />}
               <span className={`font-display font-bold text-6xl outline-num ${a === k ? 'active' : ''}`}>{j.n}</span>
               <h4 className="font-display font-bold text-xl mt-5">{j.t}</h4>
               <p className="text-forest font-semibold text-sm mt-1">{j.s}</p>
@@ -611,7 +616,9 @@ function Experience() {
   return (
     <section id="experience" className="bg-mint">
       <div className="grid lg:grid-cols-2">
-        <div className="relative bg-forest min-h-[420px] grid-pattern overflow-hidden">
+        <div className="relative bg-forest min-h-[520px] grid-pattern overflow-hidden">
+          <img src="/photos/site-conveyor-crew.jpg" alt="Conveyor erection on site at Jindal Stainless" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest/90 via-forest/60 to-forest/80"></div>
           <svg className="absolute inset-x-0 bottom-0 w-full h-[70%] opacity-40" viewBox="0 0 600 300" preserveAspectRatio="none">
             <motion.path d="M0 260 L60 260 L60 180 L110 180 L110 120 L150 120 L150 200 L210 200 L210 90 L240 90 L240 60 L270 60 L270 200 L330 200 L330 150 L400 150 L400 230 L460 230 L460 110 L500 110 L500 230 L600 230"
               fill="none" stroke="#c6d936" strokeWidth="2" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2.5 }} />
@@ -664,12 +671,58 @@ function Experience() {
   );
 }
 
+// ============ FIELD NOTES (STORIES) ============
+const STORIES = [
+  { tag: 'Jindal Stainless · commissioning', t: 'The night before the puja', img: '/photos/site-converter.jpg',
+    short: 'Two FRL units failed the day before our MD came for the first production run. The spares were still days away.',
+    body: ['We were near commissioning, running the last equipment tests. My spares list was sorted and almost every vendor delivery was already on site and tracked.', 'Then, the day before our MD was due to do the puja before the first production run, we found two FRL (filter, regulator, lubricator) units malfunctioning. They were exactly the spares still stuck in delivery.', 'Two teammates, a few technicians and I stayed up all night trying to borrow one from the running SS unit. Nobody had a spare. If everything else ran fine and only my section stopped, that was on me.', 'Whatever I negotiated, the vendor needed at least 2 to 3 days. So I went to the production department and asked what raw materials they actually needed for the next three days. Three vibro feeders were not scheduled to feed anything in that window, so I moved their working FRL units onto the two that mattered.', 'The run went through. The new units reached site within those three days and went in immediately. It was one of the most intense days I had at JSL.'] },
+  { tag: 'Kitchen · weekend project', t: 'The calzone that fought back', img: '',
+    short: 'Peri peri paneer and spicy chicken calzones, from scratch. The fillings worked first time. The dough did not.',
+    body: ['I have always been more comfortable over a stove than an oven, mostly because I like cooking by taste instead of measuring everything.', 'So stuffed calzones from scratch, one with peri peri paneer and one with spicy chicken, turned into a real test. The fillings came out great on the first try. The dough had a mind of its own and reminded me why baking is my weak spot.', 'Instead of giving up I gave it a proper second shot: changed the dough to yeast ratio, fermented it longer, let it rest more, and baked it a bit longer and hotter. Both came out crisp, golden and cooked right through.'] },
+];
+
+function FieldNotes() {
+  const [open, setOpen] = useState<number | null>(null);
+  const sel = open !== null ? STORIES[open] : null;
+  return (
+    <section className="py-24 lg:py-32 px-6 lg:px-16 bg-paper">
+      <div className="max-w-[1344px] mx-auto">
+        <Eyebrow>Field Notes</Eyebrow>
+        <RevealHeading text="Two Stories I Tell In Interviews." className="mt-5" />
+        <div className="grid md:grid-cols-2 gap-6 mt-12">
+          {STORIES.map((st, k) => (
+            <motion.button key={st.t} whileHover={{ y: -6 }} onClick={() => setOpen(k)} className="group text-left bg-white rounded-xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
+              <div className="h-60 bg-forest grid-pattern relative overflow-hidden flex items-center justify-center">
+                {st.img ? <img src={st.img} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /> : <i className="fas fa-pizza-slice text-8xl text-lime/80 group-hover:rotate-12 transition-transform"></i>}
+                <span className="absolute left-5 top-5 bg-lime text-ink text-xs font-bold px-3 py-1 rounded-full">{st.tag}</span>
+              </div>
+              <div className="p-7">
+                <h3 className="font-display font-bold text-2xl">{st.t}</h3>
+                <p className="mt-3 leading-7">{st.short}</p>
+                <span className="inline-block mt-5 text-forest font-display font-semibold underline decoration-lime decoration-2 underline-offset-4">Read the whole thing <i className="fas fa-arrow-right text-xs"></i></span>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+      <Modal open={!!sel} onClose={() => setOpen(null)}>
+        {sel && (
+          <div>
+            <div className="bg-forest grid-pattern p-8 pr-16"><p className="text-lime text-sm font-semibold">{sel.tag}</p><h3 className="font-display font-bold text-3xl mt-1" style={{ color: '#fff' }}>{sel.t}</h3></div>
+            <div className="p-8 space-y-4">{sel.body.map((b) => <p key={b} className="leading-8">{b}</p>)}</div>
+          </div>
+        )}
+      </Modal>
+    </section>
+  );
+}
+
 // ============ PROJECTS (CASE STUDY) ============
 type Project = { tag: string; t: string; ic: string; d: string; res: string; img?: string; stats?: [string, string][]; link?: { href: string; label: string } };
 const PROJECTS: Project[] = [
-  { tag: 'Operations', t: 'RMHS Conveyor Package & Material Tracking', ic: 'fa-boxes-stacked', d: 'I mapped specifications, generated material codes and ran live inventory checks for the whole Raw Material Handling System of the BOF expansion: belts, idlers, frames and spares across every conveyor line, from purchase order to erection.', res: 'Erection & commissioning of the full RMHS circuit for BOF-1 & 2, Ladle addition & Twin Ladle Furnace', stats: [['11', 'conveyor lines'], ['3.4 km', 'conveyor belt'], ['5,300+', 'idlers tracked']] },
-  { tag: 'Analytics', t: 'Package Progress Dashboards', ic: 'fa-chart-column', d: 'Excel and Power BI trackers for package progress and site materials. Leadership used them in reviews, and I used them for month-end reconciliations.', res: 'Tracking errors cut by 20%+' },
-  { tag: 'Project Recovery', t: 'Turning Around A Delayed Package', ic: 'fa-rotate', d: 'I took over an RMHS package that was almost a year late. Daily follow-ups with the EPC, tighter sequencing and coordination across teams pulled it back.', res: '9+ months recovered, ahead of other teams' },
+  { tag: 'Operations', t: 'RMHS Conveyor Package & Material Tracking', ic: 'fa-boxes-stacked', img: '/photos/site-conveyor-pulley.jpg', d: 'I mapped specifications, generated material codes and ran live inventory checks for the whole Raw Material Handling System of the BOF expansion: belts, idlers, frames and spares across every conveyor line, from purchase order to erection.', res: 'Erection & commissioning of the full RMHS circuit for BOF-1 & 2, Ladle addition & Twin Ladle Furnace', stats: [['11', 'conveyor lines'], ['3.4 km', 'conveyor belt'], ['5,300+', 'idlers tracked']] },
+  { tag: 'Analytics', t: 'Package Progress Dashboards', ic: 'fa-chart-column', img: '/photos/site-control-room.jpg', d: 'Excel and Power BI trackers for package progress and site materials. Leadership used them in reviews, and I used them for month-end reconciliations.', res: 'Tracking errors cut by 20%+' },
+  { tag: 'Project Recovery', t: 'Turning Around A Delayed Package', ic: 'fa-rotate', img: '/photos/site-mud.jpg', d: 'I took over an RMHS package that was almost a year late. Daily follow-ups with the EPC, tighter sequencing and coordination across teams pulled it back.', res: '9+ months recovered, ahead of other teams' },
   { tag: 'Engineering', t: 'EGR-Integrated Catalysed DPF', ic: 'fa-car-side', img: '/certs/techgium-dpf-cad.jpg', d: 'Our L&T TECHgium 5th Edition proof of concept: use exhaust gas recirculation to raise NO2 levels, so a catalyst can regenerate a diesel particulate filter passively in BS6 engines. I built the CAD model of the DPF assembly and its porous cordierite core.', res: 'National Finalist, L&T TECHgium 2022' },
   { tag: 'Research', t: 'Cascade Refrigeration Systems', ic: 'fa-snowflake', img: '/certs/paper-ishrae.jpg', d: 'A thermo-economic analysis of a two-stage cascade refrigeration system running on R41/R161, published in the ISHRAE Journal. A second study, a thermodynamic and cost comparison of other refrigerants, came out as a Springer Nature chapter (INCOM 2024).', res: 'Two peer-reviewed publications', link: { href: 'https://doi.org/10.1007/978-981-97-7308-4_10', label: 'Read on Springer' } },
   { tag: 'Engineering', t: 'Hydraulic Ladle Tilter', ic: 'fa-gears', img: '/certs/primetals-internship.jpg', d: 'Design internship at Primetals Technologies (a Mitsubishi Heavy Industries joint venture), June to July 2022. I designed and validated a hydraulic ladle tilter in SolidWorks.', res: 'Internship completed with appreciable performance', link: { href: '/docs/Primetals_Internship_Certificate.pdf', label: 'Internship certificate' } },
@@ -898,8 +951,9 @@ function Awards() {
 const BEYOND = [
   { tag: 'Leadership', t: 'Reviving the ISHRAE student chapter', d: 'Led the 2022–23 revival of the ISHRAE chapter at IIEST and lifted member participation by 30%.', ic: 'fa-people-group' },
   { tag: 'Leadership', t: 'ASME Co-Secretary, 2020–23', d: 'Ran the weekly newsletter, organised events and coordinated 35+ members.', ic: 'fa-newspaper' },
-  { tag: 'Campus', t: 'Newsletter & tech fests at IIEST', d: 'I managed, proofread and wrote newsletter articles, and brought brand partners to the tech fests.', ic: 'fa-handshake-angle' },
-  { tag: 'Interests', t: 'Cooking, badminton & running', d: 'I recreate restaurant dishes at home, play competitive badminton and go for runs.', ic: 'fa-utensils' },
+  { tag: 'Campus', t: 'Convocation day at IIEST', d: 'Four years, one batch, one very crowded selfie. I also wrote and edited the newsletter and brought brand partners to our tech fests.', ic: 'fa-graduation-cap', img: '/photos/convocation.jpg' },
+  { tag: 'Work Life', t: 'The JSL site crew', d: 'Hard hats, orange vests and a lot of early mornings. The people who got the BOF expansion over the line with me.', ic: 'fa-helmet-safety', img: '/photos/team-site-1.jpg' },
+  { tag: 'Interests', t: 'Cooking, badminton & running', d: 'I cook by taste, not by measuring, which is why the stove likes me more than the oven. Also badminton and runs.', ic: 'fa-utensils' },
   { tag: 'Interests', t: 'Design & photography', d: 'I test product ideas for fun and photograph landscapes and architecture.', ic: 'fa-camera' },
 ];
 
@@ -920,7 +974,7 @@ function Beyond() {
               <div key={b.t} className="shrink-0" style={{ width: `calc((100% - ${(per - 1) * 24}px) / ${per})` }}>
                 <div className="group">
                   <div className="h-56 bg-forest grid-pattern rounded-t-xl flex items-center justify-center overflow-hidden">
-                    <i className={`fas ${b.ic} text-7xl text-lime/80 group-hover:scale-125 transition-transform duration-500`}></i>
+                    {'img' in b && b.img ? <img src={b.img as string} alt={b.t} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /> : <i className={`fas ${b.ic} text-7xl text-lime/80 group-hover:scale-125 transition-transform duration-500`}></i>}
                   </div>
                   <div className="bg-white mx-4 -mt-10 relative p-6 rounded-lg shadow-lg">
                     <p className="flex items-center gap-4 text-xs text-mute"><span><i className="far fa-user mr-1"></i>Aritra</span><span><i className="far fa-folder mr-1"></i>{b.tag}</span></p>
@@ -1084,6 +1138,7 @@ export default function App() {
       <Marquee dark items={['Open to internships Jan – Dec 2027', 'Lyon · Paris · Europe', 'Français B1 · English C2', 'MiM emlyon business school']} />
       <Journey />
       <Experience />
+      <FieldNotes />
       <Projects />
       <Credentials />
       <FAQ />
