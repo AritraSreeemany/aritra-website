@@ -284,7 +284,7 @@ function Hero() {
         {[
           { t: '€125M', s: 'capex package', x: '4%', y: '14%' },
           { t: '13+', s: 'vendors managed', x: '62%', y: '6%' },
-          { t: '18', s: 'person site team', x: '0%', y: '68%' },
+          { t: '18', s: 'person site team', x: '2%', y: '44%' },
         ].map((c, k) => (
           <motion.div key={k} className="absolute hidden lg:block bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3 z-[5]" style={{ left: c.x, top: c.y }}
             animate={{ y: [0, -12, 0] }} transition={{ duration: 5, delay: k * 1.2, repeat: Infinity }}>
