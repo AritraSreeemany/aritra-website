@@ -428,9 +428,6 @@ function Services() {
   const sel = open !== null ? SERVICES[open] : null;
   return (
     <section id="services" className="relative py-24 lg:py-32 bg-paper grid-pattern-light overflow-hidden">
-      <div className="absolute right-0 top-0 h-[300px] w-full lg:w-[42%] bg-forest">
-        <svg className="absolute right-10 top-6 opacity-20" width="260" height="260" viewBox="0 0 260 260"><circle cx="130" cy="130" r="120" stroke="#c6d936" fill="none" /><circle cx="130" cy="130" r="80" stroke="#c6d936" fill="none" /></svg>
-      </div>
       <div className="relative max-w-[1344px] mx-auto px-6 lg:px-16">
         <div className="relative z-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div><Eyebrow>Expertise</Eyebrow><RevealHeading text="What I Bring To Your Team" className="mt-5" /></div>
