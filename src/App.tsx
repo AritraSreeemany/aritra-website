@@ -415,7 +415,7 @@ const SERVICES = [
   { n: '01', t: 'Operations & Supply Chain', ic: 'fa-truck-fast', d: 'Production planning, raw-material forecasts and sourcing calls while supply kept changing.', pts: ['Rolling 3-month production plans that set the stainless grade mix', 'Raw-material forecasts three months out, which drove procurement', 'Import vs domestic sourcing decisions, with shortages flagged early', 'Daily output vs plan checks, with a backup plan ready'], cv: 'cv-operations-supply-chain.pdf' },
   { n: '02', t: 'Project Management', ic: 'fa-diagram-project', d: 'Owning one package on a €125M capex project, from purchase orders to commissioning.', pts: ['Led an 18-person team through commissioning of BOF-1 & 2 and the Twin Ladle Furnace', 'Picked up an RMHS package a year behind and recovered 9+ months, ending ahead of other teams', 'Set up on-site material tracking with live inventory status', 'Sent bi-monthly reports to senior leadership'], cv: 'cv-project-management-operations.pdf' },
   { n: '03', t: 'Procurement & Cost', ic: 'fa-handshake', d: 'Negotiating with vendors, reconciling bills and keeping CAPEX costs in check.', pts: ['Negotiated pricing and POs with 13+ vendors and EPC contractors', 'Reconciled €45k–€72k of monthly billing in SAP and Excel for audits', 'Plant contact for an overseas cost-optimisation software rollout'], cv: 'cv-business-development.pdf' },
-  { n: '04', t: 'Analytics & Reporting', ic: 'fa-chart-column', d: 'Excel, Power BI and SAP trackers that turned site data into something leadership could act on.', pts: ['Power BI and Excel trackers that cut tracking errors by 20%+', 'Advanced Excel, financial modelling, basic Python', 'Month-end reconciliations for leadership reviews'], cv: 'cv-general.pdf' },
+  { n: '04', t: 'Analytics & Reporting', ic: 'fa-chart-column', d: 'Excel, Power BI and SAP trackers that turned site data into something leadership could act on.', pts: ['Power BI and Excel trackers that cut tracking errors by 20%+', 'Advanced Excel, working knowledge of Power BI, financial modelling, basic Python', 'Month-end reconciliations for leadership reviews'], cv: 'cv-general.pdf' },
   { n: '05', t: 'Strategy & Consulting', ic: 'fa-chess-knight', d: 'Structured problem-solving, practised in case competitions and consulting coursework.', pts: ['Top 99 of 1,344 teams, Global Management Challenge India 2026', 'BCG strategy consulting, PwC M&A and McKinsey Forward programmes', 'Business Analytics & Consulting track at emlyon'], cv: 'cv-strategy-consulting.pdf' },
   { n: '06', t: 'Marketing & Growth', ic: 'fa-bullhorn', d: 'Customer segmentation, pricing and retention, tried out in a simulation and on campus.', pts: ['7-round brokerage marketing simulation: segments, pricing, discounts', 'Brought brand partners to IIEST tech fests', 'Ran a weekly student newsletter as ASME Co-Secretary'], cv: 'cv-sales-marketing.pdf' },
 ];
@@ -484,7 +484,7 @@ function Services() {
 // ============ MISSION & VISION (TABS) ============
 const TABS = [
   { k: 'About Me', p: 'I like problems where operations, numbers and people overlap. At Jindal Stainless that meant chasing EPC contractors, reconciling bills in SAP, and redoing production plans when supply changed overnight.', list: ['Working across teams', 'Managing stakeholders', 'Finding root causes', 'Cutting costs'] },
-  { k: 'What I Bring', p: 'Three years on the shop floor plus business-school frameworks. In one week I can build the tracker, run the vendor call and present the results to leadership.', list: ['Advanced Excel & Power BI', 'SAP & ERP workflows', 'Vendor & EPC negotiation', 'Leadership reporting'] },
+  { k: 'What I Bring', p: 'Three years on the shop floor plus business-school frameworks. In one week I can build the tracker, run the vendor call and present the results to leadership.', list: ['Advanced Excel, working Power BI', 'SAP & ERP workflows', 'Vendor & EPC negotiation', 'Leadership reporting'] },
   { k: "What I'm Looking For", p: 'A 2027 internship in France or Europe in operations, supply chain, strategy, consulting, business development or project management. I want to own a real deliverable from week one.', list: ['Start: January 2027', 'Location: Lyon, Paris or remote', 'French B1 · English C2', 'Full-time internship'] },
 ];
 
@@ -873,7 +873,7 @@ const FAQS = [
   { q: 'Where are you based?', a: 'Caluire-et-Cuire, just outside Lyon. I am open to Lyon, Paris and elsewhere in Europe, on-site or hybrid.' },
   { q: 'What languages do you work in?', a: 'English at C2 and French at B1, getting better every week. I also speak Hindi and Bengali.' },
   { q: 'Which roles fit you best?', a: 'Operations and supply chain, project management, strategy and consulting, business development, business analytics. The CV download menu has a version for each.' },
-  { q: 'What tools do you use day to day?', a: 'Advanced Excel, Power BI, SAP, PowerPoint, Canva, financial modelling and basic Python.' },
+  { q: 'What tools do you use day to day?', a: 'Advanced Excel, SAP, PowerPoint, Canva and financial modelling, plus Power BI at a working level and basic Python.' },
 ];
 
 function FAQ() {
