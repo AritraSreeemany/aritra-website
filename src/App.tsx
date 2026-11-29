@@ -432,7 +432,7 @@ function Services() {
         <svg className="absolute right-10 top-6 opacity-20" width="260" height="260" viewBox="0 0 260 260"><circle cx="130" cy="130" r="120" stroke="#c6d936" fill="none" /><circle cx="130" cy="130" r="80" stroke="#c6d936" fill="none" /></svg>
       </div>
       <div className="relative max-w-[1344px] mx-auto px-6 lg:px-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div className="relative z-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div><Eyebrow>Expertise</Eyebrow><RevealHeading text="What I Bring To Your Team" className="mt-5" /></div>
           <div className="flex gap-3 relative z-10">
             <button onClick={() => setStart((start - 1 + SERVICES.length) % SERVICES.length)} aria-label="Previous" className="w-12 h-12 rounded-full bg-white text-ink hover:bg-lime transition-colors"><i className="fas fa-arrow-left"></i></button>
@@ -451,7 +451,7 @@ function Services() {
                   <span className="relative mt-auto font-display font-bold text-lime text-lg">{s.n}</span>
                   <h3 className="relative font-display font-bold text-2xl mt-2" style={{ color: '#fff' }}>{s.t}</h3>
                   <p className="relative text-white/70 mt-3 leading-7 text-[15px]">{s.d}</p>
-                  <span className="absolute right-6 top-1/2 -translate-y-1/2 w-14 h-24 rounded-full bg-forest group-hover:bg-lime flex items-center justify-center text-white group-hover:text-ink transition-colors"><i className="fas fa-arrow-up-right-from-square text-sm"></i></span>
+                  <span className="absolute right-7 top-7 w-12 h-12 rounded-full bg-forest group-hover:bg-lime flex items-center justify-center text-white group-hover:text-ink transition-colors"><i className="fas fa-arrow-up-right-from-square text-sm"></i></span>
                 </motion.button>
               );
             })}
