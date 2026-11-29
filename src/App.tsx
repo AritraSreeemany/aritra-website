@@ -952,7 +952,7 @@ const BEYOND = [
   { tag: 'Leadership', t: 'Reviving the ISHRAE student chapter', d: 'Led the 2022–23 revival of the ISHRAE chapter at IIEST and lifted member participation by 30%.', ic: 'fa-people-group' },
   { tag: 'Leadership', t: 'ASME Co-Secretary, 2020–23', d: 'Ran the weekly newsletter, organised events and kept 35+ members moving. This was our farewell for the batch of 2023, cake and all.', ic: 'fa-newspaper', img: '/photos/asme-farewell.jpg' },
   { tag: 'Campus', t: 'Convocation day at IIEST', d: 'Four years, one batch, one very crowded selfie. I also wrote and edited the newsletter and brought brand partners to our tech fests.', ic: 'fa-graduation-cap', img: '/photos/convocation.jpg' },
-  { tag: 'Work Life', t: 'The JSL site crew', d: 'Hard hats, orange vests and a lot of early mornings. The people who got the BOF expansion over the line with me.', ic: 'fa-helmet-safety', img: '/photos/team-site-1.jpg' },
+  { tag: 'Work Life', t: 'The JSL crew', d: 'Hard hats, orange vests and a lot of early mornings. The people who got the BOF expansion over the line with me.', ic: 'fa-helmet-safety', img: '/photos/team-site-1.jpg' },
   { tag: 'Interests', t: 'Cooking, badminton & running', d: 'I cook by taste, not by measuring, which is why the stove likes me more than the oven. Also badminton and runs.', ic: 'fa-utensils' },
   { tag: 'Interests', t: 'Design & photography', d: 'I test product ideas for fun and photograph landscapes and architecture.', ic: 'fa-camera' },
 ];
