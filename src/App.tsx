@@ -1118,6 +1118,46 @@ function ScrollProgress() {
   return <motion.div id="scroll-progress" style={{ scaleX: scrollYProgress }} />;
 }
 
+// ============ EMAIL CHOOSER ============
+// mailto: does nothing when no desktop mail app is set up, so offer webmail compose links too
+function MailChooser() {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    const on = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest('a[href^="mailto:"]');
+      if (a) { e.preventDefault(); setCopied(false); setOpen(true); }
+    };
+    document.addEventListener('click', on);
+    return () => document.removeEventListener('click', on);
+  }, []);
+  const sub = encodeURIComponent('Internship opportunity');
+  const opts = [
+    { l: 'Gmail', ic: 'fab fa-google', h: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${sub}` },
+    { l: 'Outlook', ic: 'fab fa-microsoft', h: `https://outlook.office.com/mail/deeplink/compose?to=${EMAIL}&subject=${sub}` },
+    { l: 'Yahoo Mail', ic: 'fab fa-yahoo', h: `https://compose.mail.yahoo.com/?to=${EMAIL}&subject=${sub}` },
+  ];
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} className="fixed inset-0 z-[100] bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <motion.div initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.92 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl p-7 w-full max-w-sm shadow-2xl">
+            <h3 className="font-display font-bold text-xl">Write to me</h3>
+            <p className="text-sm mt-1 break-all">{EMAIL}</p>
+            <div className="mt-5 space-y-2">
+              {opts.map((o) => (
+                <a key={o.l} href={o.h} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-xl bg-mint hover:bg-lime font-display font-semibold text-ink transition-colors"><i className={`${o.ic} w-5 text-center`}></i>Open in {o.l}</a>
+              ))}
+              <button onClick={() => { window.location.href = `mailto:${EMAIL}?subject=${sub}`; setOpen(false); }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-mint hover:bg-lime font-display font-semibold text-ink transition-colors"><i className="fas fa-envelope w-5 text-center"></i>Use my mail app</button>
+              <button onClick={() => { navigator.clipboard?.writeText(EMAIL); setCopied(true); }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-black/10 hover:border-forest font-display font-semibold text-ink transition-colors"><i className={`fas ${copied ? 'fa-check' : 'fa-copy'} w-5 text-center`}></i>{copied ? 'Copied' : 'Copy address'}</button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 // ============ APP ============
 export default function App() {
   useEffect(() => {
@@ -1147,6 +1187,7 @@ export default function App() {
       <Contact />
       <Footer />
       <BackToTop />
+      <MailChooser />
     </div>
   );
 }
