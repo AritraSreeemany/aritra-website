@@ -434,11 +434,10 @@ function Services() {
       <div className="relative max-w-[1344px] mx-auto px-6 lg:px-16">
         <div className="relative z-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div><Eyebrow>Expertise</Eyebrow><RevealHeading text="What I Bring To Your Team" className="mt-5" /></div>
-          <div className="flex gap-3 relative z-10">
-            <button onClick={() => setStart((start - 1 + SERVICES.length) % SERVICES.length)} aria-label="Previous" className="w-12 h-12 rounded-full bg-white text-ink hover:bg-lime transition-colors"><i className="fas fa-arrow-left"></i></button>
-            <button onClick={() => setStart((start + 1) % SERVICES.length)} aria-label="Next" className="w-12 h-12 rounded-full bg-lime text-ink hover:bg-white transition-colors"><i className="fas fa-arrow-right"></i></button>
-          </div>
         </div>
+        <div className="relative">
+        <button onClick={() => setStart((start - 1 + SERVICES.length) % SERVICES.length)} aria-label="Previous" className="absolute z-20 left-0 -translate-x-1/2 lg:-translate-x-[calc(100%+12px)] top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white text-ink shadow-lg hover:bg-lime transition-colors"><i className="fas fa-arrow-left"></i></button>
+        <button onClick={() => setStart((start + 1) % SERVICES.length)} aria-label="Next" className="absolute z-20 right-0 translate-x-1/2 lg:translate-x-[calc(100%+12px)] top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-lime text-ink shadow-lg hover:bg-white transition-colors"><i className="fas fa-arrow-right"></i></button>
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {visible.map((idx) => {
@@ -456,6 +455,7 @@ function Services() {
               );
             })}
           </AnimatePresence>
+        </div>
         </div>
         <div className="flex justify-center gap-2 mt-10">
           {SERVICES.map((_, k) => <button key={k} onClick={() => setStart(k)} aria-label={`Go to ${k + 1}`} className={`h-2 rounded-full transition-all ${k === start ? 'w-8 bg-forest' : 'w-2 bg-forest/25'}`} />)}
