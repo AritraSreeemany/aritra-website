@@ -953,7 +953,7 @@ function Awards() {
 // ============ BLOG → BEYOND WORK ============
 const BEYOND = [
   { tag: 'Leadership', t: 'Reviving the ISHRAE student chapter', d: 'Led the 2022–23 revival of the ISHRAE chapter at IIEST and lifted member participation by 30%.', ic: 'fa-people-group' },
-  { tag: 'Leadership', t: 'ASME Co-Secretary, 2020–23', d: 'Ran the weekly newsletter, organised events and kept 35+ members moving. This was our farewell for the batch of 2023, cake and all.', ic: 'fa-newspaper', img: '/photos/asme-farewell.jpg' },
+  { tag: 'Leadership', t: 'ASME Co-Secretary, 2020–23', d: 'Ran The Treatise, our weekly ASME newsletter on Medium, organised events and kept 35+ members moving. A few pieces I wrote or co-wrote:', ic: 'fa-newspaper', img: '/photos/asme-farewell.jpg', links: [['Microsoft\'s Project Natick', 'https://medium.com/the-treatise/microsofts-project-natick-4965f35da478', 'written by me'], ['Quantum Computing', 'https://medium.com/the-treatise/quantum-computing-493e2506e55e', 'co-written'], ['Neuralink, explained', 'https://medium.com/the-treatise/neuralink-explained-how-exactly-will-we-talk-to-machines-using-our-brain-83f26e432650', 'co-written']] },
   { tag: 'Campus', t: 'Convocation day at IIEST', d: 'Four years, one batch, one very crowded selfie. I also wrote and edited the newsletter and brought brand partners to our tech fests.', ic: 'fa-graduation-cap', img: '/photos/convocation.jpg' },
   { tag: 'Work Life', t: 'The JSL crew', d: 'Hard hats, orange vests and a lot of early mornings. The people who got the BOF expansion over the line with me.', ic: 'fa-helmet-safety', img: '/photos/team-site-1.jpg' },
   { tag: 'Interests', t: 'Cooking, badminton & running', d: 'I cook by taste, not by measuring, which is why the stove likes me more than the oven. Also badminton and runs.', ic: 'fa-utensils' },
@@ -983,6 +983,7 @@ function Beyond() {
                     <p className="flex items-center gap-4 text-xs text-mute"><span><i className="far fa-user mr-1"></i>Aritra</span><span><i className="far fa-folder mr-1"></i>{b.tag}</span></p>
                     <h4 className="font-display font-bold text-lg mt-3 leading-snug">{b.t}</h4>
                     <p className="text-sm leading-6 mt-2">{b.d}</p>
+                    {'links' in b && b.links && <ul className="mt-3 space-y-1.5">{(b.links as string[][]).map(([lt, lh, by]) => <li key={lh}><a href={lh} target="_blank" rel="noopener noreferrer" className="group/l flex items-center gap-2 text-sm font-display font-semibold text-forest hover:text-ink"><i className="fab fa-medium"></i><span className="underline decoration-lime decoration-2 underline-offset-4">{lt}</span><span className="text-mute font-normal text-xs">· {by}</span></a></li>)}</ul>}
                   </div>
                 </div>
               </div>
