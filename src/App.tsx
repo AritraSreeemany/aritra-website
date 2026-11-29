@@ -281,18 +281,18 @@ function Hero() {
         <div className="absolute inset-0 m-auto w-40 h-40 rounded-full bg-lime/10 backdrop-blur flex items-center justify-center">
           <span className="font-display font-extrabold text-5xl text-lime">AS</span>
         </div>
+        {[
+          { t: '€125M', s: 'capex package', x: '4%', y: '14%' },
+          { t: '13+', s: 'vendors managed', x: '62%', y: '6%' },
+          { t: '18', s: 'person site team', x: '0%', y: '68%' },
+        ].map((c, k) => (
+          <motion.div key={k} className="absolute hidden lg:block bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3 z-[5]" style={{ left: c.x, top: c.y }}
+            animate={{ y: [0, -12, 0] }} transition={{ duration: 5, delay: k * 1.2, repeat: Infinity }}>
+            <p className="font-display font-extrabold text-2xl text-lime leading-none">{c.t}</p>
+            <p className="text-white/70 text-xs mt-1">{c.s}</p>
+          </motion.div>
+        ))}
       </div>
-      {[
-        { t: '€125M', s: 'capex package', x: '62%', y: '18%' },
-        { t: '13+', s: 'vendors managed', x: '84%', y: '20%' },
-        { t: 'B1', s: 'French · C2 English', x: '57%', y: '50%' },
-      ].map((c, k) => (
-        <motion.div key={k} className="absolute hidden lg:block bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3 z-[5]" style={{ left: c.x, top: c.y }}
-          animate={{ y: [0, -12, 0] }} transition={{ duration: 5, delay: k * 1.2, repeat: Infinity }}>
-          <p className="font-display font-extrabold text-2xl text-lime leading-none">{c.t}</p>
-          <p className="text-white/70 text-xs mt-1">{c.s}</p>
-        </motion.div>
-      ))}
       <div className="relative z-10 w-full px-6 lg:px-16 py-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
         <AnimatePresence mode="wait">
           <motion.div key={i} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.6 }}>
@@ -1184,7 +1184,7 @@ export default function App() {
       <Services />
       <MissionVision />
       <Growth />
-      <Marquee dark items={['Open to internships Jan – Dec 2027', 'Lyon · Paris · Europe', 'Français B1 · English C2', 'MiM emlyon business school']} />
+      <Marquee dark items={['Open to internships Jan – Dec 2027', 'Lyon · Paris · Europe', 'Based in Lyon', 'MiM emlyon business school']} />
       <Journey />
       <Experience />
       <FieldNotes />
