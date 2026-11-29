@@ -573,18 +573,18 @@ function Growth() {
 const JOURNEY = [
   { n: '01', img: '/photos/convocation.jpg', t: 'Engineering', s: 'IIEST Shibpur · 2019–23', d: 'B.Tech in Mechanical Engineering, CGPA 8.93. I took project and operations management, data science and industrial engineering courses, and did a design internship at Primetals Technologies.' },
   { n: '02', img: '/photos/team-site-2.jpg', t: 'Industry', s: 'Jindal Stainless · 2023–26', d: 'Associate Manager, Operations. First I ran the RMHS package on a €125M BOF expansion, then moved to raw-material planning for stainless steel production.' },
-  { n: '03', t: 'Management', s: 'MDI Gurgaon · 2026–28', d: 'PGDM in International Business. It is the dual-degree programme that sends me to emlyon for 2027.' },
-  { n: '04', t: 'Europe', s: 'emlyon business school · 2027', d: 'Master in Management, specialising in Business Analytics & Consulting, and looking for an internship in France or Europe.' },
+  { n: '03', img: '', t: 'Lyon', s: 'emlyon business school · 2027', d: "Master in Management at emlyon, on the Business Analytics & Consulting track. This is where I add the business side to what I learnt on site. I'm looking for a six-month internship from January 2027, anywhere in France, and I'm open to Luxembourg and Belgium too." },
+  { n: '04', img: '/photos/mdi-batch.jpg', t: 'Home Base', s: 'MDI Gurgaon · 2026–28', d: "PGDM in International Business, my home programme. Its dual degree with emlyon is what brought me to Lyon. First year was cases, finance, marketing and strategy, with this lot." },
 ];
 
 function Journey() {
-  const [a, setA] = useState(0);
+  const [a, setA] = useState(2);
   return (
     <section className="relative py-24 lg:py-32 px-6 lg:px-16 bg-paper overflow-hidden">
       <svg className="absolute -left-24 bottom-0 opacity-40" width="320" height="320"><circle cx="160" cy="160" r="150" stroke="#1a4137" strokeOpacity=".15" fill="none" /><circle cx="160" cy="160" r="110" stroke="#1a4137" strokeOpacity=".15" fill="none" /></svg>
       <div className="relative max-w-[1344px] mx-auto text-center">
         <Eyebrow>How I Got Here</Eyebrow>
-        <RevealHeading text="From A Steel Plant In India To Business School In Lyon." className="mt-5 max-w-3xl mx-auto" />
+        <RevealHeading text="From A Steel Plant In India To Lyon." className="mt-5 max-w-3xl mx-auto" />
         <div className="mt-16 bg-white border border-black/5 grid md:grid-cols-2 lg:grid-cols-4 text-left">
           {JOURNEY.map((j, k) => (
             <button key={j.n} onClick={() => setA(k)} onMouseEnter={() => setA(k)} className={`group p-9 text-left border-black/5 ${k ? 'lg:border-l' : ''} ${k % 2 ? 'md:border-l' : ''} border-t md:border-t-0 transition-colors ${a === k ? 'bg-mint' : 'hover:bg-mint/60'}`}>
@@ -950,7 +950,7 @@ function Awards() {
 // ============ BLOG → BEYOND WORK ============
 const BEYOND = [
   { tag: 'Leadership', t: 'Reviving the ISHRAE student chapter', d: 'Led the 2022–23 revival of the ISHRAE chapter at IIEST and lifted member participation by 30%.', ic: 'fa-people-group' },
-  { tag: 'Leadership', t: 'ASME Co-Secretary, 2020–23', d: 'Ran the weekly newsletter, organised events and coordinated 35+ members.', ic: 'fa-newspaper' },
+  { tag: 'Leadership', t: 'ASME Co-Secretary, 2020–23', d: 'Ran the weekly newsletter, organised events and kept 35+ members moving. This was our farewell for the batch of 2023, cake and all.', ic: 'fa-newspaper', img: '/photos/asme-farewell.jpg' },
   { tag: 'Campus', t: 'Convocation day at IIEST', d: 'Four years, one batch, one very crowded selfie. I also wrote and edited the newsletter and brought brand partners to our tech fests.', ic: 'fa-graduation-cap', img: '/photos/convocation.jpg' },
   { tag: 'Work Life', t: 'The JSL site crew', d: 'Hard hats, orange vests and a lot of early mornings. The people who got the BOF expansion over the line with me.', ic: 'fa-helmet-safety', img: '/photos/team-site-1.jpg' },
   { tag: 'Interests', t: 'Cooking, badminton & running', d: 'I cook by taste, not by measuring, which is why the stove likes me more than the oven. Also badminton and runs.', ic: 'fa-utensils' },
