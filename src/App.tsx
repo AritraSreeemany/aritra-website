@@ -7,6 +7,7 @@ const PHONE = '+33 7 45 74 01 52';
 const LINKEDIN = 'https://www.linkedin.com/in/aritra-sreemany-9171351ba/';
 const LOCATION = 'Caluire-et-Cuire, Lyon, France';
 const FORMSPREE = 'https://formspree.io/f/xkjrqjyb';
+const FORMSUBMIT = 'https://formsubmit.co/ajax/asreemany2000@gmail.com';
 
 const CVS: { file: string; label: string; icon: string }[] = [
   { file: 'cv-general.pdf', label: 'General Business Internship', icon: 'fa-briefcase' },
@@ -606,7 +607,7 @@ function Journey() {
 
 // ============ EXPERIENCE (ACCORDION) ============
 const ROLES = [
-  { t: 'Project Execution: RMHS Package, BOF Expansion', pts: ['Led the full RMHS package from planning to commissioning on a €125.19M BOF expansion', 'Negotiated pricing and purchase orders with 13+ vendors and EPC contractors, mostly on cost and lead time', 'Led an 18-person team on site for commissioning of BOF-1 & 2, Ladle addition and Twin Ladle Furnace', 'Took over an RMHS package nearly a year late and recovered 9+ months, finishing ahead of other teams', 'Reconciled €45k–€72k of monthly vendor billing in SAP and Excel so audits went smoothly', 'Built Excel and Power BI trackers for package progress and materials, which cut errors by 20%+'] },
+  { t: 'Project Execution: RMHS Package, BOF Expansion', pts: ['Led the full RMHS package from planning to commissioning on a €125.19M BOF expansion', 'Negotiated pricing and purchase orders with 13+ vendors and EPC contractors, mostly on cost and lead time', 'Led an 18-person team on site for commissioning of BOF-1 & 2, Ladle addition and Twin Ladle Furnace', 'Took over an RMHS package nearly a year late and recovered 9+ months, finishing ahead of other teams', 'Reconciled €45k–€72k of monthly vendor billing in SAP and Excel so audits went smoothly', 'Built Excel and Power BI trackers for package progress and materials, which cut errors by 20%+', 'Mapped the full equipment and spares list and generated material codes for every item in the package', 'Ran milestone planning and progress tracking for RMHS within the larger BOF project', 'Did periodic safety compliance checks across the package', 'Recognised by senior management for keeping planning and execution on track'] },
   { t: 'Planning & Optimisation: Raw Material Planning', pts: ['Wrote rolling 3-month production plans and set the stainless-steel grade mix around quality and raw-material cost', 'Forecast raw-material needs three months ahead, which fed procurement and supply-chain planning', 'Reprioritised import and domestic sourcing as supply shifted, and flagged shortages early', 'Presented bi-monthly production reports and month-end reconciliations to senior leadership', 'Was the plant contact for the overseas software team on a cost-optimisation tool rollout'] },
   { t: 'Design Internship: Primetals Technologies (2022)', pts: ['Designed & validated a hydraulic ladle tilter in SolidWorks', 'Worked with the design team on load and safety checks for steel-plant equipment'] },
 ];
@@ -629,10 +630,10 @@ function Experience() {
           <div className="absolute top-10 left-8 lg:left-16 right-8">
             <p className="text-lime font-display font-bold text-sm tracking-widest">JINDAL STAINLESS LIMITED</p>
             <p className="font-display font-bold text-3xl lg:text-4xl mt-2" style={{ color: '#fff' }}>India's largest stainless steel manufacturer</p>
-            <p className="text-white/70 mt-2">Associate Manager, Operations · Jul 2023 – Jun 2026 (35 months)</p>
+            <p className="text-white/70 mt-2">Associate Manager, SMS Carbon Steel · Jajpur, Odisha · Jul 2023 – Jun 2026 (35 months)</p>
             <span className="inline-flex items-center gap-2 mt-4 bg-lime/15 border border-lime/40 text-lime text-xs font-bold px-3 py-1.5 rounded-full"><i className="fas fa-circle-check"></i>Responsibilities verified by my reporting manager (AGM)</span>
             <div className="flex flex-wrap gap-3 mt-6">
-              {[['11', 'conveyor lines'], ['3.4 km', 'of belt'], ['5,300+', 'idlers']].map(([v, l]) => (
+              {[['12', 'conveyors'], ['3.4 km', 'of belt'], ['5,300+', 'idlers']].map(([v, l]) => (
                 <span key={l} className="bg-white/10 backdrop-blur rounded-xl px-4 py-2"><b className="font-display text-lime text-lg">{v}</b> <span className="text-white/70 text-xs">{l}</span></span>
               ))}
             </div>
@@ -720,7 +721,7 @@ function FieldNotes() {
 // ============ PROJECTS (CASE STUDY) ============
 type Project = { tag: string; t: string; ic: string; d: string; res: string; img?: string; stats?: [string, string][]; link?: { href: string; label: string } };
 const PROJECTS: Project[] = [
-  { tag: 'Operations', t: 'RMHS Conveyor Package & Material Tracking', ic: 'fa-boxes-stacked', img: '/photos/site-conveyor-pulley.jpg', d: 'I mapped specifications, generated material codes and ran live inventory checks for the whole Raw Material Handling System of the BOF expansion: belts, idlers, frames and spares across every conveyor line, from purchase order to erection.', res: 'Erection & commissioning of the full RMHS circuit for BOF-1 & 2, Ladle addition & Twin Ladle Furnace', stats: [['11', 'conveyor lines'], ['3.4 km', 'conveyor belt'], ['5,300+', 'idlers tracked']] },
+  { tag: 'Operations', t: 'RMHS Conveyor Package & Material Tracking', ic: 'fa-boxes-stacked', img: '/photos/site-conveyor-pulley.jpg', d: 'I mapped specifications, generated material codes and ran live inventory checks for the whole Raw Material Handling System of the BOF expansion: belts, idlers, frames and spares across every conveyor, from purchase order to erection. Eleven were regular belt conveyors; the twelfth was a high-angle bucket conveyor, which came with its own spares list.', res: 'Erection & commissioning of the full RMHS circuit for BOF-1 & 2, Ladle addition & Twin Ladle Furnace', stats: [['12', 'conveyors'], ['3.4 km', 'conveyor belt'], ['5,300+', 'idlers tracked']] },
   { tag: 'Analytics', t: 'Package Progress Dashboards', ic: 'fa-chart-column', img: '/photos/team-office.jpg', d: 'Excel and Power BI trackers for package progress and site materials. Leadership used them in reviews, and I used them for month-end reconciliations.', res: 'Tracking errors cut by 20%+' },
   { tag: 'Project Recovery', t: 'Turning Around A Delayed Package', ic: 'fa-rotate', img: '/photos/site-mud.jpg', d: 'I took over an RMHS package that was almost a year late. Daily follow-ups with the EPC, tighter sequencing and coordination across teams pulled it back.', res: '9+ months recovered, ahead of other teams' },
   { tag: 'Engineering', t: 'EGR-Integrated Catalysed DPF', ic: 'fa-car-side', img: '/certs/techgium-dpf-cad.jpg', d: 'Our L&T TECHgium 5th Edition proof of concept: use exhaust gas recirculation to raise NO2 levels, so a catalyst can regenerate a diesel particulate filter passively in BS6 engines. I built the CAD model of the DPF assembly and its porous cordierite core.', res: 'National Finalist, L&T TECHgium 2022' },
@@ -1002,8 +1003,13 @@ function Contact() {
     e.preventDefault();
     setStatus('sending');
     try {
-      const r = await fetch(FORMSPREE, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, _subject: `Website message from ${f.name}${f.company ? ` (${f.company})` : ''}` }) });
-      if (r.ok) { setStatus('sent'); setF({ name: '', email: '', company: '', message: '' }); setTimeout(() => setStatus('idle'), 5000); } else setStatus('error');
+      const subject = `Website message from ${f.name}${f.company ? ` (${f.company})` : ''}`;
+      const post = (url: string, extra: object) => fetch(url, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, ...extra }) }).then((x) => x.ok).catch(() => false);
+      const [a1, a2] = await Promise.all([
+        post(FORMSUBMIT, { _subject: subject, _cc: EMAIL, _replyto: f.email, _template: 'table', _captcha: 'false' }),
+        post(FORMSPREE, { _subject: subject }),
+      ]);
+      if (a1 || a2) { setStatus('sent'); setF({ name: '', email: '', company: '', message: '' }); setTimeout(() => setStatus('idle'), 5000); } else setStatus('error');
     } catch { setStatus('error'); }
   };
   const input = 'w-full px-5 py-4 bg-mint border border-transparent focus:border-forest focus:bg-white outline-none transition-colors text-ink placeholder:text-mute/70';
