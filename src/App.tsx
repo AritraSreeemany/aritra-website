@@ -954,7 +954,7 @@ const BEYOND = [
   { tag: 'Campus', t: 'Convocation day at IIEST', d: 'Four years, one batch, one very crowded selfie. I also wrote and edited the newsletter and brought brand partners to our tech fests.', ic: 'fa-graduation-cap', img: '/photos/convocation.jpg' },
   { tag: 'Work Life', t: 'The JSL crew', d: 'Hard hats, orange vests and a lot of early mornings. The people who got the BOF expansion over the line with me.', ic: 'fa-helmet-safety', img: '/photos/team-site-1.jpg' },
   { tag: 'Interests', t: 'Cooking, badminton & running', d: 'I cook by taste, not by measuring, which is why the stove likes me more than the oven. Also badminton and runs.', ic: 'fa-utensils' },
-  { tag: 'Interests', t: 'Design & photography', d: 'I test product ideas for fun and photograph landscapes and architecture.', ic: 'fa-camera' },
+  { tag: 'Interests', t: 'Design & photography', d: 'I test product ideas for fun and photograph landscapes and architecture. This one is from Pokhara, mid-shot.', ic: 'fa-camera', img: '/photos/photography.jpg', pos: '75% 40%' },
 ];
 
 function Beyond() {
@@ -974,7 +974,7 @@ function Beyond() {
               <div key={b.t} className="shrink-0" style={{ width: `calc((100% - ${(per - 1) * 24}px) / ${per})` }}>
                 <div className="group">
                   <div className="h-56 bg-forest grid-pattern rounded-t-xl flex items-center justify-center overflow-hidden">
-                    {'img' in b && b.img ? <img src={b.img as string} alt={b.t} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /> : <i className={`fas ${b.ic} text-7xl text-lime/80 group-hover:scale-125 transition-transform duration-500`}></i>}
+                    {'img' in b && b.img ? <img src={b.img as string} alt={b.t} loading="lazy" style={{ objectPosition: ('pos' in b && b.pos) ? (b.pos as string) : 'center' }} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /> : <i className={`fas ${b.ic} text-7xl text-lime/80 group-hover:scale-125 transition-transform duration-500`}></i>}
                   </div>
                   <div className="bg-white mx-4 -mt-10 relative p-6 rounded-lg shadow-lg">
                     <p className="flex items-center gap-4 text-xs text-mute"><span><i className="far fa-user mr-1"></i>Aritra</span><span><i className="far fa-folder mr-1"></i>{b.tag}</span></p>
