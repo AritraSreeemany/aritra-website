@@ -478,6 +478,47 @@ function Services() {
   );
 }
 
+// ============ INTERNSHIP WINDOW PLANNER ============
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function InternshipPlanner() {
+  const [start, setStart] = useState(0);
+  const [len, setLen] = useState(6);
+  const end = Math.min(start + len - 1, 11);
+  const fits = start + len - 1 <= 11;
+  const label = `${MONTHS[start]} – ${MONTHS[end]} 2027`;
+  const propose = () => {
+    window.dispatchEvent(new CustomEvent('prefill-contact', { detail: `Hi Aritra, we have a ${len}-month internship that could run ${label}. ` }));
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+  return (
+    <div className="absolute inset-0 p-7 flex flex-col">
+      <p className="text-lime font-display font-bold text-xs tracking-widest">PLAN MY INTERNSHIP · PICK A START MONTH</p>
+      <div className="grid grid-cols-4 gap-2 mt-3">
+        {MONTHS.map((mo, k) => {
+          const on = k >= start && k <= end;
+          return (
+            <motion.button key={mo} onClick={() => setStart(k)} whileTap={{ scale: 0.92 }}
+              initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: k * 0.04 }}
+              className={`rounded-lg text-xs font-bold py-2.5 text-center border transition-colors ${on ? 'bg-lime text-ink border-lime' : 'bg-lime/10 text-lime border-lime/30 hover:bg-lime/30'} ${k === start ? 'ring-2 ring-white' : ''}`}>{mo}</motion.button>
+          );
+        })}
+      </div>
+      <div className="flex items-center gap-2 mt-4">
+        <span className="text-white/60 text-xs">Length</span>
+        {[2, 4, 6].map((n) => (
+          <button key={n} onClick={() => setLen(n)} className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors ${len === n ? 'bg-white text-ink border-white' : 'text-white border-white/30 hover:border-white'}`}>{n} mo</button>
+        ))}
+      </div>
+      <div className="mt-auto text-right">
+        <p className="text-lime font-display font-bold text-xs tracking-widest">{fits ? "✓ I'M AVAILABLE" : 'RUNS PAST MY YEAR IN LYON'}</p>
+        <p className="font-display font-bold text-3xl leading-tight" style={{ color: '#fff' }}>{label}</p>
+        <p className="text-white/60 text-xs mt-1">{fits ? `${len} months, fits inside Jan – Dec 2027` : `I'm in France until Dec 2027, so let's talk about the end date`}</p>
+        <button onClick={propose} className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lime text-ink font-display font-semibold text-xs hover:bg-white transition-colors">Propose this window <i className="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  );
+}
+
 // ============ MISSION & VISION (TABS) ============
 const TABS = [
   { k: 'About Me', p: 'I like problems where operations, numbers and people overlap. At Jindal Stainless that meant chasing EPC contractors, reconciling bills in SAP, and redoing production plans when supply changed overnight.', list: ['Working across teams', 'Managing stakeholders', 'Finding root causes', 'Cutting costs'] },
@@ -513,16 +554,7 @@ function MissionVision() {
         </div>
         <div className="relative">
           <div className="ml-auto w-[80%] aspect-[4/5] bg-forest grid-pattern relative overflow-hidden">
-            <div className="absolute top-8 left-8 right-8 grid grid-cols-4 gap-2">
-              {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map((mo, k) => (
-                <motion.span key={mo} initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: k * 0.05 }}
-                  className="rounded-lg bg-lime/15 border border-lime/30 text-lime text-xs font-bold py-3 text-center hover:bg-lime hover:text-ink transition-colors cursor-default">{mo}</motion.span>
-              ))}
-            </div>
-            <div className="absolute bottom-8 right-8 text-right">
-              <p className="text-lime font-display font-bold text-sm tracking-widest">AVAILABLE</p>
-              <p className="font-display font-bold text-4xl" style={{ color: '#fff' }}>Jan – Dec<br />2027</p>
-            </div>
+            <InternshipPlanner />
           </div>
           <div className="absolute left-0 bottom-10 bg-lime p-7 w-[60%] min-w-[240px] shadow-2xl">
             {[{ v: 89, label: 'B.Tech CGPA', show: <Counter to={8.93} decimals={2} /> }, { v: 88, label: 'Months in industry', show: <Counter to={35} /> }].map((s, k) => (
@@ -998,6 +1030,11 @@ function Beyond() {
 // ============ CONTACT FORM ============
 function Contact() {
   const [f, setF] = useState({ name: '', email: '', company: '', message: '' });
+  useEffect(() => {
+    const on = (e: Event) => setF((x) => ({ ...x, message: (e as CustomEvent).detail }));
+    window.addEventListener('prefill-contact', on);
+    return () => window.removeEventListener('prefill-contact', on);
+  }, []);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
