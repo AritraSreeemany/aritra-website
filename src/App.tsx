@@ -509,7 +509,7 @@ function InternshipPlanner() {
           <button key={n} onClick={() => setLen(n)} className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors ${len === n ? 'bg-white text-ink border-white' : 'text-white border-white/30 hover:border-white'}`}>{n} mo</button>
         ))}
       </div>
-      <div className="mt-auto text-right">
+      <div className="mt-5">
         <p className="text-lime font-display font-bold text-xs tracking-widest">{fits ? "✓ I'M AVAILABLE" : 'RUNS PAST MY YEAR IN LYON'}</p>
         <p className="font-display font-bold text-3xl leading-tight" style={{ color: '#fff' }}>{label}</p>
         <p className="text-white/60 text-xs mt-1">{fits ? `${len} months, fits inside Jan – Dec 2027` : `I'm in France until Dec 2027, so let's talk about the end date`}</p>
