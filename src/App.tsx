@@ -492,7 +492,7 @@ function InternshipPlanner() {
   };
   return (
     <div className="absolute inset-0 p-7 flex flex-col">
-      <p className="text-lime font-display font-bold text-xs tracking-widest">PLAN MY INTERNSHIP · PICK A START MONTH</p>
+      <p className="text-lime font-display font-bold text-xs tracking-widest">MY 2027 IN LYON</p>
       <div className="grid grid-cols-4 gap-2 mt-3">
         {MONTHS.map((mo, k) => {
           const on = k >= start && k <= end;
@@ -513,7 +513,7 @@ function InternshipPlanner() {
         <p className="text-lime font-display font-bold text-xs tracking-widest">{fits ? "✓ I'M AVAILABLE" : 'RUNS PAST MY YEAR IN LYON'}</p>
         <p className="font-display font-bold text-3xl leading-tight" style={{ color: '#fff' }}>{label}</p>
         <p className="text-white/60 text-xs mt-1">{fits ? `${len} months, fits inside Jan – Dec 2027` : `I'm in France until Dec 2027, so let's talk about the end date`}</p>
-        <button onClick={propose} className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lime text-ink font-display font-semibold text-xs hover:bg-white transition-colors">Propose this window <i className="fas fa-arrow-right"></i></button>
+        <button onClick={propose} className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lime text-ink font-display font-semibold text-xs hover:bg-white transition-colors">These dates work <i className="fas fa-arrow-right"></i></button>
       </div>
     </div>
   );
