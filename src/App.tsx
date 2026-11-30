@@ -492,7 +492,7 @@ function InternshipPlanner() {
   };
   return (
     <div className="absolute inset-0 p-7 flex flex-col">
-      <p className="text-lime font-display font-bold text-xs tracking-widest">MY 2027 IN LYON</p>
+      <p className="text-lime font-display font-bold text-xs tracking-widest">MY AVAILABILITY · 2027</p>
       <div className="grid grid-cols-4 gap-2 mt-3">
         {MONTHS.map((mo, k) => {
           const on = k >= start && k <= end;
